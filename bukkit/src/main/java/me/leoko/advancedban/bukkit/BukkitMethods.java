@@ -188,7 +188,7 @@ public class BukkitMethods implements MethodInterface {
                     return tabCompleter.onTabComplete(commandSender, args);
                 });
         } else {
-            System.out.println("CakweiBan >> Failed to register command " + cmd);
+            getPlugin().getLogger().warning("Failed to register command " + cmd);
         }
     }
 
@@ -316,7 +316,7 @@ public class BukkitMethods implements MethodInterface {
         try {
             return extractJsonString(JsonParser.parseReader(json), key);
         } catch (Exception e) {
-            System.out.println("Error -> " + e.getMessage());
+            getPlugin().getLogger().warning("Failed to parse JSON: " + e.getMessage());
             return null;
         }
     }
