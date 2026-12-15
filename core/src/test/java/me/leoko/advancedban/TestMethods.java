@@ -234,6 +234,9 @@ public class TestMethods implements MethodInterface {
 
     @Override
     public List<String> getStringList(Object file, String path) {
+        if ("Ban.Layout".equals(path)) {
+            return java.util.Collections.singletonList("Ban ID: %BAN_UUID%");
+        }
         return new ArrayList<>();
     }
 

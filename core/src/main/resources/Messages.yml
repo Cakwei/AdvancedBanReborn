@@ -24,6 +24,8 @@ Ban:
   - '&8Unban application in TS or forum'
   - "&eTS-Ip &8» &c&ncoming soon"
   - "&eForum &8» &c&ncoming soon"
+  - '&7'
+  - "&7Ban ID &8» &f%BAN_UUID%"
   Notification:
   - "&c&o%NAME% &7got banned by &e&o%OPERATOR%"
   - "&7For the reason &o%REASON%"
@@ -40,6 +42,8 @@ Ipban:
   - '&8Unban application in TS or forum'
   - "&eTS-Ip &8» &c&ncoming soon"
   - "&eForum &8» &c&ncoming soon"
+  - '&7'
+  - "&7Ban ID &8» &f%BAN_UUID%"
   Notification:
   - "&c&o%NAME% &7got banned by &e&o%OPERATOR%"
   - "&7For the reason &o%REASON%"
@@ -58,6 +62,8 @@ Tempban:
   - '&8Unban application in TS or forum'
   - "&eTS-Ip &8» &c&ncoming soon"
   - "&eForum &8» &c&ncoming soon"
+  - '&7'
+  - "&7Ban ID &8» &f%BAN_UUID%"
   Notification:
   - "&c&o%NAME% &7got banned by &e&o%OPERATOR%"
   - "&7For the reason &o%REASON%"
@@ -76,6 +82,8 @@ Tempipban:
   - '&8Unban application in TS or forum'
   - "&eTS-Ip &8» &c&ncoming soon"
   - "&eForum &8» &c&ncoming soon"
+  - '&7'
+  - "&7Ban ID &8» &f%BAN_UUID%"
   Notification:
   - "&c&o%NAME% &7got banned by &e&o%OPERATOR%"
   - "&7For the reason &o%REASON%"

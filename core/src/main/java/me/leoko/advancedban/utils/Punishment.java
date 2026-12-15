@@ -7,12 +7,14 @@ import me.leoko.advancedban.manager.MessageManager;
 import me.leoko.advancedban.manager.PunishmentManager;
 import me.leoko.advancedban.manager.TimeManager;
 
+import java.nio.charset.StandardCharsets;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.text.SimpleDateFormat;
 import java.util.Collections;
 import java.util.Date;
 import java.util.List;
+import java.util.UUID;
 
 /**
  * Created by Leoko @ dev.skamps.eu on 30.05.2016.
@@ -52,6 +54,11 @@ public class Punishment {
 
     public String getHexId() {
         return Integer.toHexString(id).toUpperCase();
+    }
+
+    public String getBanUuid() {
+        String seed = id + ":" + uuid + ":" + start + ":" + type.name();
+        return UUID.nameUUIDFromBytes(seed.getBytes(StandardCharsets.UTF_8)).toString();
     }
 
     public String getDate(long date) {
@@ -153,6 +160,7 @@ public class Punishment {
                 "NAME", getName(),
                 "ID", String.valueOf(id),
                 "HEXID", getHexId(),
+                "BAN_UUID", getBanUuid(),
                 "DATE", getDate(start),
                 "COUNT", cWarnings + "");
 
@@ -204,6 +212,7 @@ public class Punishment {
                 "DURATION", getDuration(false),
                 "REASON", isLayout ? (getReason().split(" ").length < 2 ? "" : getReason().substring(getReason().split(" ")[0].length() + 1)) : getReason(),
                 "HEXID", getHexId(),
+                "BAN_UUID", getBanUuid(),
                 "ID", String.valueOf(id),
                 "DATE", getDate(start),
                 "COUNT", getType().getBasic() == PunishmentType.WARNING ? (PunishmentManager.get().getCurrentWarns(getUuid()) + 1) + "" : "0");
@@ -251,7 +260,7 @@ public class Punishment {
         for (String str : getLayout()) {
             msg.append("\n").append(str);
         }
-        return msg.substring(1);
+        return msg.length() > 0 ? msg.substring(1) : "";
     }
 
     public boolean isExpired() {

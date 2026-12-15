@@ -103,6 +103,20 @@ public class PunishmentTest {
                 "Different base command entirely should not be blocked as a mute command");
     }
 
+    @Test
+    public void shouldIncludeDeterministicBanUuidInBanLayout() {
+        Punishment ban = new Punishment("banuuiduser", "banuuiduser", "Testing Ban UUID", "JUnit5", PunishmentType.BAN, TimeManager.getTime(), -1, null, -1);
+        ban.create(true);
+        String banUuid = ban.getBanUuid();
+        assertNotNull(banUuid, "Ban UUID should not be null");
+        assertEquals(banUuid, java.util.UUID.fromString(banUuid).toString(), "Ban UUID should be a valid UUID string");
+
+        Punishment reloaded = PunishmentManager.get().getPunishment(ban.getId());
+        assertNotNull(reloaded, "Reloaded ban should exist");
+        assertEquals(banUuid, reloaded.getBanUuid(), "Ban UUID should remain identical across reloads");
+        assertTrue(reloaded.getLayoutBSN().contains(banUuid), "Ban layout should contain the Ban UUID");
+    }
+
     @AfterAll
     public static void shutdownUniversal(){
         Universal.get().shutdown();
