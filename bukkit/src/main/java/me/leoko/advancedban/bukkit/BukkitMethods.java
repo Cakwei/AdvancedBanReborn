@@ -1,5 +1,8 @@
 package me.leoko.advancedban.bukkit;
 
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 import me.leoko.advancedban.MethodInterface;
 import me.leoko.advancedban.Universal;
 import me.leoko.advancedban.bukkit.event.PunishmentEvent;
@@ -11,9 +14,11 @@ import me.leoko.advancedban.manager.UUIDManager;
 import me.leoko.advancedban.utils.Permissionable;
 import me.leoko.advancedban.utils.Punishment;
 import me.leoko.advancedban.utils.tabcompletion.TabCompleter;
+import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
+import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.bstats.bukkit.Metrics;
+import org.bstats.charts.SimplePie;
 import org.bukkit.Bukkit;
-import org.bukkit.ChatColor;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.PluginCommand;
@@ -21,17 +26,15 @@ import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.RegisteredServiceProvider;
 import org.bukkit.plugin.java.JavaPlugin;
-import org.json.simple.JSONObject;
-import org.json.simple.parser.JSONParser;
-import org.json.simple.parser.ParseException;
 
 import java.io.*;
 import java.net.HttpURLConnection;
-import java.net.URL;
+import java.net.URI;
 import java.nio.charset.StandardCharsets;
 import java.util.Collections;
 import java.util.List;
 import java.util.UUID;
+import java.util.concurrent.TimeUnit;
 import java.util.function.BiFunction;
 
 /**
@@ -85,21 +88,34 @@ public class BukkitMethods implements MethodInterface {
         }
     }
 
+    private String extractJsonString(JsonElement root, String... keys) {
+        if (root == null || !root.isJsonObject()) {
+            return null;
+        }
+        JsonObject json = root.getAsJsonObject();
+        for (int i = 0; i < keys.length - 1; i++) {
+            JsonElement child = json.get(keys[i]);
+            if (child == null || !child.isJsonObject()) {
+                return null;
+            }
+            json = child.getAsJsonObject();
+        }
+        JsonElement value = json.get(keys[keys.length - 1]);
+        if (value == null || value.isJsonNull()) {
+            return null;
+        }
+        return value.isJsonPrimitive() ? value.getAsString() : value.toString();
+    }
+
     @Override
     public String getFromUrlJson(String url, String key) {
         try {
-            HttpURLConnection request = (HttpURLConnection) new URL(url).openConnection();
+            HttpURLConnection request = (HttpURLConnection) URI.create(url).toURL().openConnection();
             request.connect();
 
-            JSONParser jp = new JSONParser();
-            JSONObject json = (JSONObject) jp.parse(new InputStreamReader(request.getInputStream()));
-
-            String[] keys = key.split("\\|");
-            for (int i = 0; i < keys.length - 1; i++) {
-                json = (JSONObject) json.get(keys[i]);
+            try (InputStreamReader reader = new InputStreamReader(request.getInputStream(), StandardCharsets.UTF_8)) {
+                return extractJsonString(JsonParser.parseReader(reader), key.split("\\|"));
             }
-
-            return json.get(keys[keys.length - 1]).toString();
         } catch (Exception exc) {
             return null;
         }
@@ -132,8 +148,8 @@ public class BukkitMethods implements MethodInterface {
 
     @Override
     public void setupMetrics() {
-        Metrics metrics = new Metrics(getPlugin());
-        metrics.addCustomChart(new Metrics.SimplePie("MySQL", () -> DatabaseManager.get().isUseMySQL() ? "yes" : "no"));
+        Metrics metrics = new Metrics(getPlugin(), 6389);
+        metrics.addCustomChart(new SimplePie("MySQL", () -> DatabaseManager.get().isUseMySQL() ? "yes" : "no"));
     }
 
     @Override
@@ -143,7 +159,10 @@ public class BukkitMethods implements MethodInterface {
 
     @Override
     public String clearFormatting(String text) {
-        return ChatColor.stripColor(text);
+        if (text == null) {
+            return null;
+        }
+        return PlainTextComponentSerializer.plainText().serialize(LegacyComponentSerializer.legacySection().deserialize(text));
     }
 
     @Override
@@ -169,13 +188,13 @@ public class BukkitMethods implements MethodInterface {
                     return tabCompleter.onTabComplete(commandSender, args);
                 });
         } else {
-            System.out.println("AdvancedBan >> Failed to register command " + cmd);
+            System.out.println("CakweiBan >> Failed to register command " + cmd);
         }
     }
 
     @Override
     public void sendMessage(Object player, String msg) {
-        ((CommandSender) player).sendMessage(msg);
+        ((CommandSender) player).sendMessage(LegacyComponentSerializer.legacySection().deserialize(msg));
     }
 
     @Override
@@ -205,8 +224,9 @@ public class BukkitMethods implements MethodInterface {
 
     @Override
     public void kickPlayer(String player, String reason) {
-        if (getPlayer(player) != null && getPlayer(player).isOnline()) {
-            getPlayer(player).kickPlayer(reason);
+        Player target = getPlayer(player);
+        if (target != null && target.isOnline()) {
+            target.kick(LegacyComponentSerializer.legacySection().deserialize(reason));
         }
     }
 
@@ -217,22 +237,22 @@ public class BukkitMethods implements MethodInterface {
 
     @Override
     public void scheduleAsyncRep(Runnable rn, long l1, long l2) {
-        Bukkit.getScheduler().runTaskTimerAsynchronously(getPlugin(), rn, l1, l2);
+        Bukkit.getAsyncScheduler().runAtFixedRate(getPlugin(), task -> rn.run(), Math.max(0L, l1 * 50L), Math.max(50L, l2 * 50L), TimeUnit.MILLISECONDS);
     }
 
     @Override
     public void scheduleAsync(Runnable rn, long l1) {
-        Bukkit.getScheduler().runTaskLaterAsynchronously(getPlugin(), rn, l1);
+        Bukkit.getAsyncScheduler().runDelayed(getPlugin(), task -> rn.run(), Math.max(0L, l1 * 50L), TimeUnit.MILLISECONDS);
     }
 
     @Override
     public void runAsync(Runnable rn) {
-        Bukkit.getScheduler().runTaskAsynchronously(getPlugin(), rn);
+        Bukkit.getAsyncScheduler().runNow(getPlugin(), task -> rn.run());
     }
 
     @Override
     public void runSync(Runnable rn) {
-        Bukkit.getScheduler().runTask(getPlugin(), rn);
+        Bukkit.getGlobalRegionScheduler().run(getPlugin(), task -> rn.run());
     }
 
     @Override
@@ -294,8 +314,8 @@ public class BukkitMethods implements MethodInterface {
     @Override
     public String parseJSON(InputStreamReader json, String key) {
         try {
-            return ((JSONObject) new JSONParser().parse(json)).get(key).toString();
-        } catch (ParseException | IOException e) {
+            return extractJsonString(JsonParser.parseReader(json), key);
+        } catch (Exception e) {
             System.out.println("Error -> " + e.getMessage());
             return null;
         }
@@ -304,8 +324,8 @@ public class BukkitMethods implements MethodInterface {
     @Override
     public String parseJSON(String json, String key) {
         try {
-            return ((JSONObject) new JSONParser().parse(json)).get(key).toString();
-        } catch (ParseException e) {
+            return extractJsonString(JsonParser.parseString(json), key);
+        } catch (Exception e) {
             return null;
         }
     }
@@ -390,7 +410,7 @@ public class BukkitMethods implements MethodInterface {
 
     @Override
     public void log(String msg) {
-        Bukkit.getServer().getConsoleSender().sendMessage(msg.replaceAll("&", "§"));
+        Bukkit.getServer().getConsoleSender().sendMessage(LegacyComponentSerializer.legacySection().deserialize(msg.replace("&", "§")));
     }
 
     @Override

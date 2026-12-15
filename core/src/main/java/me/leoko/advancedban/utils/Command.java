@@ -422,7 +422,7 @@ public enum Command {
                 MethodInterface mi = Universal.get().getMethods();
                 Calendar calendar = new GregorianCalendar();
                 Object sender = input.getSender();
-                mi.sendMessage(sender, "§c§lAdvancedBan v2 §cSystemPrefs");
+                mi.sendMessage(sender, "§c§lCakweiBan v2 §cSystemPrefs");
                 mi.sendMessage(sender, "§cServer-Time §8» §7" + calendar.get(Calendar.HOUR_OF_DAY) + ":" + calendar.get(Calendar.MINUTE));
                 mi.sendMessage(sender, "§cYour UUID (Intern) §8» §7" + mi.getInternUUID(sender));
                 if (input.hasNext()) {
@@ -444,7 +444,7 @@ public enum Command {
                     if (input.getPrimaryData().equals("reload")) {
                         if (Universal.get().hasPerms(sender, "ab.reload")) {
                             mi.loadFiles();
-                            mi.sendMessage(sender, "§a§lAdvancedBan §8§l» §7Reloaded!");
+                            mi.sendMessage(sender, "§a§lCakweiBan §8§l» §7Reloaded!");
                         } else {
                             MessageManager.sendMessage(sender, "General.NoPerms", true);
                         }
@@ -452,7 +452,7 @@ public enum Command {
                     } else if (input.getPrimaryData().equals("help")) {
                         if (Universal.get().hasPerms(sender, "ab.help")) {
                             mi.sendMessage(sender, "§8");
-                            mi.sendMessage(sender, "§c§lAdvancedBan §7Command-Help");
+                            mi.sendMessage(sender, "§c§lCakweiBan §7Command-Help");
                             mi.sendMessage(sender, "§8");
                             mi.sendMessage(sender, "§c/ban [Name] [Reason/@Layout]");
                             mi.sendMessage(sender, "§8» §7Ban a user permanently");
@@ -494,7 +494,7 @@ public enum Command {
                             mi.sendMessage(sender, "§8» §7See your or a users notes");
                             mi.sendMessage(sender, "§c/check [Name]");
                             mi.sendMessage(sender, "§8» §7Get all information about a user");
-                            mi.sendMessage(sender, "§c/AdvancedBan <reload/help>");
+                            mi.sendMessage(sender, "§c/CakweiBan <reload/help>");
                             mi.sendMessage(sender, "§8» §7Reloads the plugin or shows help page");
                             mi.sendMessage(sender, "§8");
                         } else {
@@ -505,13 +505,13 @@ public enum Command {
                 }
 
 
-                mi.sendMessage(sender, "§8§l§m-=====§r §c§lAdvancedBan v2 §8§l§m=====-§r ");
-                mi.sendMessage(sender, "  §cDev §8• §7Leoko");
+                mi.sendMessage(sender, "§8§l§m-=====§r §c§lCakweiBan v2 §8§l§m=====-§r ");
+                mi.sendMessage(sender, "  §cDev §8• §7Cakwei (orig. Leoko)");
                 mi.sendMessage(sender, "  §cStatus §8• §a§oStable");
                 mi.sendMessage(sender, "  §cVersion §8• §7" + mi.getVersion());
                 mi.sendMessage(sender, "  §cLicense §8• §7Public");
                 mi.sendMessage(sender, "  §cStorage §8• §7" + (DatabaseManager.get().isUseMySQL() ? "MySQL (external)" : "HSQLDB (local)"));
-                mi.sendMessage(sender, "  §cServer §8• §7" + (Universal.get().isBungee() ? "Bungeecord" : "Spigot/Bukkit"));
+                mi.sendMessage(sender, "  §cServer §8• §7" + (Universal.get().isBungee() ? "Bungeecord" : "Paper"));
                 if (Universal.get().isBungee()) {
                     mi.sendMessage(sender, "  §cRedisBungee §8• §7" + (Universal.isRedis() ? "true" : "false"));
                 }
@@ -520,6 +520,7 @@ public enum Command {
                 mi.sendMessage(sender, "§8§l§m-=========================-§r ");
             },
             null,
+            "cakweiban",
             "advancedban");
 
     private final String permission;

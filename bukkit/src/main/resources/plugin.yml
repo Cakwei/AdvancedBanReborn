@@ -1,13 +1,14 @@
-name: AdvancedBan
+name: CakweiBan
 version: ${project.version}
 main: ${project.groupId}.bukkit.BukkitMain
-author: Leoko
+author: Cakwei
 softdepend: [Vault]
-api-version: 1.13
+api-version: '26.1'
 
 commands:
-  AdvancedBan:
+  CakweiBan:
     description: Information about the Plugin
+    aliases: [advancedban, ab]
   ban:
     description: Ban a user permanently
   tempban:

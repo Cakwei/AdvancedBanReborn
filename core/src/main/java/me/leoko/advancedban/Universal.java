@@ -93,10 +93,10 @@ public class Universal {
         }
 
         if (mi.getBoolean(mi.getConfig(), "DetailedEnableMessage", true)) {
-            mi.log("\n \n&8[]=====[&7Enabling AdvancedBan&8]=====[]&r"
+            mi.log("\n \n&8[]=====[&7Enabling CakweiBan&8]=====[]&r"
                     + "\n&8| &cInformation:&r"
-                    + "\n&8|   &cName: &7AdvancedBan&r"
-                    + "\n&8|   &cDeveloper: &7Leoko&r"
+                    + "\n&8|   &cName: &7CakweiBan&r"
+                    + "\n&8|   &cDeveloper: &7Cakwei (orig. Leoko)&r"
                     + "\n&8|   &cVersion: &7" + mi.getVersion() + "&r"
                     + "\n&8|   &cStorage: &7" + (DatabaseManager.get().isUseMySQL() ? "MySQL (external)" : "HSQLDB (local)") + "&r"
                     + "\n&8| &cSupport:&r"
@@ -107,7 +107,7 @@ public class Universal {
                     + "\n&8|   &7" + upt  + "&r"
                     + "\n&8[]================================[]&r\n ");
         } else {
-            mi.log("&cEnabling AdvancedBan on Version &7&r" + mi.getVersion());
+            mi.log("&cEnabling CakweiBan on Version &7&r" + mi.getVersion());
             mi.log("&cCoded by &7Leoko &8| &7Twitter: @LeokoGar&r");
         }
     }
@@ -119,10 +119,10 @@ public class Universal {
         DatabaseManager.get().shutdown();
 
         if (mi.getBoolean(mi.getConfig(), "DetailedDisableMessage", true)) {
-            mi.log("\n \n&8[]=====[&7Disabling AdvancedBan&8]=====[]"
+            mi.log("\n \n&8[]=====[&7Disabling CakweiBan&8]=====[]"
                     + "\n&8| &cInformation:"
-                    + "\n&8|   &cName: &7AdvancedBan"
-                    + "\n&8|   &cDeveloper: &7Leoko"
+                    + "\n&8|   &cName: &7CakweiBan"
+                    + "\n&8|   &cDeveloper: &7Cakwei (orig. Leoko)"
                     + "\n&8|   &cVersion: &7" + getMethods().getVersion()
                     + "\n&8|   &cStorage: &7" + (DatabaseManager.get().isUseMySQL() ? "MySQL (external)" : "HSQLDB (local)")
                     + "\n&8| &cSupport:"
@@ -131,7 +131,7 @@ public class Universal {
                     + "\n&8| &cTwitter: &7@LeokoGar"
                     + "\n&8[]================================[]&r\n ");
         } else {
-            mi.log("&cDisabling AdvancedBan on Version &7" + getMethods().getVersion());
+            mi.log("&cDisabling CakweiBan on Version &7" + getMethods().getVersion());
             mi.log("&cCoded by Leoko &8| &7Twitter: @LeokoGar");
         }
     }
@@ -294,7 +294,7 @@ public class Universal {
     public String callConnection(String name, String ip) {
         name = name.toLowerCase();
         String uuid = UUIDManager.get().getUUID(name);
-        if (uuid == null) return "[AdvancedBan] Failed to fetch your UUID";
+        if (uuid == null) return "[CakweiBan] Failed to fetch your UUID";
 
         if (ip != null) {
             getIps().remove(name);
@@ -305,7 +305,7 @@ public class Universal {
 
         if (interimData == null) {
             if (getMethods().getBoolean(mi.getConfig(), "LockdownOnError", true)) {
-                return "[AdvancedBan] Failed to load player data!";
+                return "[CakweiBan] Failed to load player data!";
             } else {
                 return null;
             }
@@ -350,7 +350,7 @@ public class Universal {
      * @param msg the msg
      */
     public void log(String msg) {
-        mi.log("§8[§cAdvancedBan§8] §7" + msg);
+        mi.log("§8[§cCakweiBan§8] §7" + msg);
         debugToFile(msg);
     }
 
@@ -361,7 +361,7 @@ public class Universal {
      */
     public void debug(Object msg) {
         if (mi.getBoolean(mi.getConfig(), "Debug", false)) {
-            mi.log("§8[§cAdvancedBan§8] §cDebug: §7" + msg.toString());
+            mi.log("§8[§cCakweiBan§8] §cDebug: §7" + msg.toString());
         }
         debugToFile(msg);
     }
