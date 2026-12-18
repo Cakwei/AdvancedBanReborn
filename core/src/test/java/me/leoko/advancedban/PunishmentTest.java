@@ -136,6 +136,13 @@ public class PunishmentTest {
         ipBan.delete();
     }
 
+    @Test
+    public void shouldHandleInvalidLookupArgumentsWithoutThrowing() {
+        CommandManager.get().onCommand("UnitTest", "lookup", new String[]{"cakwei"});
+        CommandManager.get().onCommand("UnitTest", "punish", new String[]{});
+        CommandManager.get().onCommand("UnitTest", "ban", new String[]{"-s"});
+    }
+
     @AfterAll
     public static void shutdownUniversal(){
         Universal.get().shutdown();

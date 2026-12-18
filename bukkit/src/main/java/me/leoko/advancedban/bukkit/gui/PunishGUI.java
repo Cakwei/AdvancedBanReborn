@@ -56,7 +56,7 @@ public class PunishGUI implements Listener {
         inv.setItem(22, createItem(safeMaterial("COMPASS"), ChatColor.GREEN + "View History",
                 ChatColor.GRAY + "Check " + targetName + "'s punishment history"));
 
-        staff.openInventory(inv);
+        Bukkit.getScheduler().runTask(BukkitMain.get(), () -> staff.openInventory(inv));
     }
 
     @EventHandler

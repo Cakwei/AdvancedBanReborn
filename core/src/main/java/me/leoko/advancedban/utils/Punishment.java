@@ -22,7 +22,7 @@ import java.util.UUID;
 public class Punishment {
 
     private static final MethodInterface mi = Universal.get().getMethods();
-    private final String name, uuid, operator, calculation;
+    private final String name, uuid, operator, calculation, banUuid;
     private final long start, end;
     private final PunishmentType type;
 
@@ -30,6 +30,10 @@ public class Punishment {
     private int id;
 
     public Punishment(String name, String uuid, String reason, String operator, PunishmentType type, long start, long end, String calculation, int id) {
+        this(name, uuid, reason, operator, type, start, end, calculation, id, null);
+    }
+
+    public Punishment(String name, String uuid, String reason, String operator, PunishmentType type, long start, long end, String calculation, int id, String banUuid) {
         this.name = name;
         this.uuid = uuid;
         this.reason = reason;
@@ -39,6 +43,14 @@ public class Punishment {
         this.end = end;
         this.calculation = calculation;
         this.id = id;
+        if (banUuid != null && !banUuid.isEmpty()) {
+            this.banUuid = banUuid;
+        } else if (id == -1) {
+            this.banUuid = UUID.randomUUID().toString();
+        } else {
+            String seed = id + ":" + uuid + ":" + start + ":" + type.name();
+            this.banUuid = UUID.nameUUIDFromBytes(seed.getBytes(StandardCharsets.UTF_8)).toString();
+        }
     }
 
     public static void create(String name, String target, String reason, String operator, PunishmentType type, Long end,
@@ -57,8 +69,7 @@ public class Punishment {
     }
 
     public String getBanUuid() {
-        String seed = id + ":" + uuid + ":" + start + ":" + type.name();
-        return UUID.nameUUIDFromBytes(seed.getBytes(StandardCharsets.UTF_8)).toString();
+        return this.banUuid;
     }
 
     public String getDate(long date) {
@@ -85,11 +96,11 @@ public class Punishment {
 
         final int cWarnings = getType().getBasic() == PunishmentType.WARNING ? (PunishmentManager.get().getCurrentWarns(getUuid()) + 1) : 0;
 
-        DatabaseManager.get().executeStatement(SQLQuery.INSERT_PUNISHMENT_HISTORY, getName(), getUuid(), getReason(), getOperator(), getType().name(), getStart(), getEnd(), getCalculation());
+        DatabaseManager.get().executeStatement(SQLQuery.INSERT_PUNISHMENT_HISTORY, getName(), getUuid(), getReason(), getOperator(), getType().name(), getStart(), getEnd(), getCalculation(), getBanUuid());
 
         if (getType() != PunishmentType.KICK) {
             try {
-                DatabaseManager.get().executeStatement(SQLQuery.INSERT_PUNISHMENT, getName(), getUuid(), getReason(), getOperator(), getType().name(), getStart(), getEnd(), getCalculation());
+                DatabaseManager.get().executeStatement(SQLQuery.INSERT_PUNISHMENT, getName(), getUuid(), getReason(), getOperator(), getType().name(), getStart(), getEnd(), getCalculation(), getBanUuid());
                 try (ResultSet rs = DatabaseManager.get().executeResultStatement(SQLQuery.SELECT_EXACT_PUNISHMENT, getUuid(), getStart(), getType().name())) {
                     if (rs.next()) {
                         id = rs.getInt("id");

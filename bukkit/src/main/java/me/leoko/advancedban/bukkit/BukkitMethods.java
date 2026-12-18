@@ -399,6 +399,9 @@ public class BukkitMethods implements MethodInterface {
 
     @Override
     public String getString(Object file, String path) {
+        if (path == null) {
+            return null;
+        }
         return ((YamlConfiguration) file).getString(path);
     }
 

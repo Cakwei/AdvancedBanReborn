@@ -239,14 +239,14 @@ public enum Command {
                     mi.sendMessage(input.getSender(), "  <click:run_command:'/unpunish " + p.getId() + "'><hover:show_text:'<red>Click to revoke'><red>[Revoke Punishment]</red></hover></click>");
                 }
             },
-            null,
+            "Lookup.Usage",
             "lookup"),
 
     PUNISH("ab.punish.gui",
             "\\S+",
             new CleanTabCompleter((user, args) -> args.length == 1 ? list(CleanTabCompleter.PLAYER_PLACEHOLDER, "[Name]") : list()),
             input -> Universal.get().getMethods().openPunishGUI(input.getSender(), input.getPrimary()),
-            null,
+            "Punish.Usage",
             "punish"),
 
     CHANGE_REASON("ab.changeReason",
@@ -540,19 +540,14 @@ public enum Command {
                 }
 
 
-                mi.sendMessage(sender, "§8§l§m-=====§r §c§lCakweiBan v2 §8§l§m=====-§r ");
-                mi.sendMessage(sender, "  §cDev §8• §7Cakwei (orig. Leoko)");
-                mi.sendMessage(sender, "  §cStatus §8• §a§oStable");
-                mi.sendMessage(sender, "  §cVersion §8• §7" + mi.getVersion());
-                mi.sendMessage(sender, "  §cLicense §8• §7Public");
-                mi.sendMessage(sender, "  §cStorage §8• §7" + (DatabaseManager.get().isUseMySQL() ? "MySQL (external)" : "HSQLDB (local)"));
-                mi.sendMessage(sender, "  §cServer §8• §7" + (Universal.get().isBungee() ? "Bungeecord" : "Paper"));
-                if (Universal.get().isBungee()) {
-                    mi.sendMessage(sender, "  §cRedisBungee §8• §7" + (Universal.isRedis() ? "true" : "false"));
-                }
-                mi.sendMessage(sender, "  §cUUID-Mode §8• §7" + UUIDManager.get().getMode());
-                mi.sendMessage(sender, "  §cPrefix §8• §7" + (mi.getBoolean(mi.getConfig(), "Disable Prefix", false) ? "" : MessageManager.getMessage("General.Prefix")));
-                mi.sendMessage(sender, "§8§l§m-=========================-§r ");
+                mi.sendMessage(sender, "");
+                mi.sendMessage(sender, "<dark_gray><st>          </st></dark_gray> <gradient:#ff5555:#ffaa00><bold>CakweiBan</bold></gradient> <gray>v" + mi.getVersion() + "</gray> <dark_gray><st>          </st></dark_gray>");
+                mi.sendMessage(sender, "  <gray>Dev</gray> <dark_gray>»</dark_gray> <white>Cakwei</white> <dark_gray>(orig. Leoko)</dark_gray>");
+                mi.sendMessage(sender, "  <gray>Status</gray> <dark_gray>»</dark_gray> <green>● Stable</green>");
+                mi.sendMessage(sender, "  <gray>Storage</gray> <dark_gray>»</dark_gray> <aqua>" + (DatabaseManager.get().isUseMySQL() ? "MySQL (External)" : "HSQLDB (Local)") + "</aqua>");
+                mi.sendMessage(sender, "  <gray>UUID Mode</gray> <dark_gray>»</dark_gray> <yellow>" + UUIDManager.get().getMode() + "</yellow>");
+                mi.sendMessage(sender, "  <dark_gray>[</dark_gray><click:run_command:'/cakweiban help'><hover:show_text:'<gray>View command help'><aqua>Help</aqua></hover></click><dark_gray>] [</dark_gray><click:run_command:'/cakweiban reload'><hover:show_text:'<gray>Reload configuration'><green>Reload</green></hover></click><dark_gray>]</dark_gray>");
+                mi.sendMessage(sender, "");
             },
             null,
             "cakweiban",

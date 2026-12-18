@@ -227,13 +227,14 @@ public class PunishmentManager {
             return cached.get();
         }
 
-        for (Punishment p : getPunishments(SQLQuery.SELECT_ALL_PUNISHMENTS)) {
-            if (p.getBanUuid().equalsIgnoreCase(normalized)) {
-                return p;
-            }
+        for (Punishment p : getPunishments(SQLQuery.SELECT_PUNISHMENT_BY_BAN_UUID, normalized)) {
+            return p;
         }
 
         if (includeHistory) {
+            for (Punishment p : getPunishments(SQLQuery.SELECT_PUNISHMENT_HISTORY_BY_BAN_UUID, normalized)) {
+                return p;
+            }
             for (Punishment p : getPunishments(SQLQuery.SELECT_ALL_PUNISHMENTS_HISTORY)) {
                 if (p.getBanUuid().equalsIgnoreCase(normalized)) {
                     return p;
@@ -463,7 +464,8 @@ public class PunishmentManager {
                 rs.getLong("start"),
                 rs.getLong("end"),
                 rs.getString("calculation"),
-                rs.getInt("id"));
+                rs.getInt("id"),
+                rs.getString("banUuid"));
     }
 
     /**

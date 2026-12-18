@@ -12,7 +12,7 @@ _Maintained by Cakwei · Originally coded by Leoko_
 CakweiBan is an all-in-one punishment system for Spigot & Paper (`1.9` through `26.*`) with warns, tempwarns, mutes, tempmutes, bans, tempbans, IP bans, kicks, and notes.
 
 ### Features
-- **Unique Ban UUID (`%BAN_UUID%`):** Hypixel-style deterministic Ban IDs displayed on ban screens and consistent across reconnects and restarts
+- **Unique Ban UUID (`%BAN_UUID%`):** Hypixel-style Ban IDs stored in a dedicated `banUuid` SQL column (`Punishments` & `PunishmentHistory`, with automatic MySQL/HSQLDB migration) and displayed on ban screens
 - **Ban UUID Lookup & Revoke:** `/lookup <ban-uuid|id>` (`ab.lookup`) and `/unpunish <id|ban-uuid>` (`ab.all.undo`)
 - **MiniMessage & Legacy Formatting:** Supports Adventure MiniMessage (`<gradient>`, `<click>`, `<hover>`, etc.) alongside `&`/`§` color codes in `Messages.yml` and `Layouts.yml`
 - **Clickable Moderation Lists:** `/banlist` and `/history` include clickable `[Copy Ban ID]`, `[Revoke]`, and `« Prev` / `Next »` pagination

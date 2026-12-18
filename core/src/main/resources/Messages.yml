@@ -1,206 +1,198 @@
 General:
-  Prefix: "&c&lCakweiBan &8&l»"
-  NoPerms: "&cYou don't have perms for that!"
-  LayoutNotFound: "&cThere is no layout called %NAME%"
+  Prefix: ""
+  NoPerms: "&c&l(!) &r&cInsufficient permissions."
+  LayoutNotFound: "&c&l(!) &r&cThere is no layout called %NAME%"
   # This will be the replacement for the %DURATION% variable
   TimeLayoutD: "%D%day(s) %H%h %M%min and %S%sec"
   TimeLayoutH: "%H%hour(s) %M%min and %S%sec"
   TimeLayoutM: "%M%min and %S%sec"
   TimeLayoutS: "%S% seconds"
-  FailedFetch: "&cCould not fetch the UUID of %NAME%! See console for details."
+  FailedFetch: "&c&l(!) &r&cCould not fetch the UUID of &f%NAME%&c! See console for details."
 
 
 Ban:
-  Usage: "&cUsage &8» &7&o/ban (-s) [Name] [Reason/@Layout]"
-  Done: "&c&o%NAME% &7was successfully banned!"
-  AlreadyDone: "&c&o%NAME% &7has already been banned!"
-  Exempt: "&7You are not able to ban &c&o%NAME%"
+  Usage: "&c&l(!) &r&c&o/ban (-s) [Name] [Reason/@Layout]"
+  Done: "&a&l(!) &r&a%NAME% &7was successfully banned!"
+  AlreadyDone: "&c&l(!) &r&c%NAME% &7has already been banned!"
+  Exempt: "&c&l(!) &r&cYou are not able to ban &c&o%NAME%"
   Layout:
-  - '%PREFIX% &7Permanently banned'
+  - '%PREFIX% &cYou are permanently banned'
   - '&7'
   - '&7'
-  - "&cReason &8» &7%REASON%"
+  - "&7Reason: &f%REASON%"
   - '&7'
-  - '&8Unban application in TS or forum'
-  - "&eTS-Ip &8» &c&ncoming soon"
-  - "&eForum &8» &c&ncoming soon"
-  - '&7'
-  - "&7Ban ID &8» &f%BAN_UUID%"
+  - "&7Ban ID: &b%BAN_UUID%"
   Notification:
-  - "&c&o%NAME% &7got banned by &e&o%OPERATOR%"
-  - "&7For the reason &o%REASON%"
-  UndoNotification: "&e&o%OPERATOR% &7unbanned &c&o%NAME%"
+  - "&7&l(!) &r&f%NAME% &7has been banned by &f%OPERATOR%"
+  - "&7For the reason &b%REASON%"
+  UndoNotification: "&7&l(!) &r&f%OPERATOR% &7unbanned &f%NAME%"
 
 Ipban:
-  Usage: "&cUsage &8» &7&o/banip (-s) [Name/IP] [Reason/@Layout]"
+  Usage: "&c&l(!) &r&c&o/banip (-s) [Name/IP] [Reason/@Layout]"
   Layout:
-  - '%PREFIX% &7Permanently banned'
+  - '%PREFIX% &cYou are permanently banned'
   - '&7'
   - '&7'
-  - "&cReason &8» &7%REASON%"
+  - "&7Reason: &f%REASON%"
   - '&7'
-  - '&8Unban application in TS or forum'
-  - "&eTS-Ip &8» &c&ncoming soon"
-  - "&eForum &8» &c&ncoming soon"
-  - '&7'
-  - "&7Ban ID &8» &f%BAN_UUID%"
+  - "&7Ban ID: &b%BAN_UUID%"
   Notification:
-  - "&c&o%NAME% &7got banned by &e&o%OPERATOR%"
-  - "&7For the reason &o%REASON%"
-  IpNotCashed: "&cThere is no saved IP for %NAME%!"
+  - "&7&l(!) &r&f%NAME% &7has been IP-banned by &f%OPERATOR%"
+  - "&7For the reason &b%REASON%"
+  IpNotCashed: "&c&l(!) &r&cThere is no saved IP for %NAME%!"
 
 Tempban:
-  Usage: "&cUsage &8» &7&o/tempban (-s) [Name] [Xmo/Xd/Xh/Xm/Xs/#TimeLayout] [Reason/@Layout]"
-  MaxDuration: "&cYou are not able to ban more than %MAX%sec"
+  Usage: "&c&l(!) &r&c&o/tempban (-s) [Name] [Xmo/Xd/Xh/Xm/Xs/#TimeLayout] [Reason/@Layout]"
+  MaxDuration: "&c&l(!) &r&cYou are not able to ban more than %MAX%sec"
   Layout:
-  - '%PREFIX% &7Temporarily banned'
+  - '%PREFIX% &cYou are temporarily banned'
   - '&7'
   - '&7'
-  - "&cReason &8» &7%REASON%"
-  - "&cDuration &8» &7%DURATION%"
+  - "&7Reason: &f%REASON%"
+  - "&7Duration: &f%DURATION%"
   - '&7'
-  - '&8Unban application in TS or forum'
-  - "&eTS-Ip &8» &c&ncoming soon"
-  - "&eForum &8» &c&ncoming soon"
-  - '&7'
-  - "&7Ban ID &8» &f%BAN_UUID%"
+  - "&7Ban ID: &b%BAN_UUID%"
   Notification:
-  - "&c&o%NAME% &7got banned by &e&o%OPERATOR%"
+  - "&7&l(!) &r&f%NAME% &7has been banned by &f%OPERATOR%"
   - "&7For the reason &o%REASON%"
   - "&7&oThis player got banned for &e&o%DURATION%"
 
 Tempipban:
-  Usage: "&cUsage &8» &7&o/tempipban (-s) [Name/IP] [Xmo/Xd/Xh/Xm/Xs/#TimeLayout] [Reason/@Layout]"
-  MaxDuration: "&cYou are not able to ban more than %MAX%sec"
+  Usage: "&c&l(!) &r&c&o/tempipban (-s) [Name/IP] [Xmo/Xd/Xh/Xm/Xs/#TimeLayout] [Reason/@Layout]"
+  MaxDuration: "&c&l(!) &r&cYou are not able to ban more than &f%MAX% seconds."
   Layout:
-  - '%PREFIX% &7Temporarily banned'
+  - '%PREFIX% &7You are temporarily banned'
   - '&7'
   - '&7'
-  - "&cReason &8» &7%REASON%"
-  - "&cDuration &8» &7%DURATION%"
+  - "&7Reason &f%REASON%"
+  - "&7Duration &f%DURATION%"
   - '&7'
-  - '&8Unban application in TS or forum'
-  - "&eTS-Ip &8» &c&ncoming soon"
-  - "&eForum &8» &c&ncoming soon"
-  - '&7'
-  - "&7Ban ID &8» &f%BAN_UUID%"
+  - "&7Ban ID: &f%BAN_UUID%"
   Notification:
-  - "&c&o%NAME% &7got banned by &e&o%OPERATOR%"
-  - "&7For the reason &o%REASON%"
-  - "&7&oThis player got banned for &e&o%DURATION%"
+  - "&7&l(!) &r&f%NAME% &7got banned by &f%OPERATOR%"
+  - "&7For the reason &f%REASON%"
+  - "&7This player got banned for &f%DURATION%"
 
 Mute:
-  Usage: "&cUsage &8» &7&o/mute (-s) [Name] [Reason/@Layout]"
-  Done: "&c&o%NAME% &7was successfully muted!"
-  AlreadyDone: "&c&o%NAME% &7has already been muted!"
-  Exempt: "&7You are not able to mute &c&o%NAME%"
+  Usage: "&c&l(!) &r&c/mute (-s) [Name] [Reason/@Layout]"
+  Done: "&a&l(!) &r&a%NAME% &7was successfully muted!"
+  AlreadyDone: "&c&l(!) &r&c%NAME% &7has already been muted!"
+  Exempt: "&c&l(!) &r&cYou are not able to mute &c&o%NAME%"
   Layout:
   - '%PREFIX% &7You are permanently muted'
-  - "&cReason &8» &7%REASON%"
+  - "&7Reason: &f%REASON%"
+  - "&7Mute ID: &b%BAN_UUID%"
   Notification:
-  - "&c&o%NAME% &7got muted by &e&o%OPERATOR%"
-  - "&7For the reason &o%REASON%"
-  UndoNotification: "&e&o%OPERATOR% &7unmuted &c&o%NAME%"
+  - "&7&l(!) &r&f%NAME% &7got muted by &f%OPERATOR%&7."
+  - "&7For the reason &f%REASON%&7."
+  UndoNotification: "&7&l(!) &r&f%OPERATOR% &7unmuted &f%NAME%&7."
 
 Tempmute:
-  Usage: "&cUsage &8» &7&o/tempmute (-s) [Name] [Xmo/Xd/Xh/Xm/Xs/#TimeLayout] [Reason/@Layout]"
-  MaxDuration: "&cYou are not able to mute more than %MAX%sec"
+  Usage: "&c&l(!) &r&c/tempmute (-s) [Name] [Xmo/Xd/Xh/Xm/Xs/#TimeLayout] [Reason/@Layout]"
+  MaxDuration: "&c&l(!) &r&cYou are not able to mute more than %MAX% seconds"
   Layout:
   - '%PREFIX% &7You are muted for %DURATION%'
-  - "&cReason &8» &7%REASON%"
+  - "&7Reason: &f%REASON%"
+  - "&7Mute ID: &b%BAN_UUID%"
   Notification:
-  - "&c&o%NAME% &7got muted by &e&o%OPERATOR%"
-  - "&7For the reason &o%REASON%"
-  - "&7&oThis player got muted for &e&o%DURATION%"
+  - "&7&l(!) &r&f%NAME% &7got muted by &f%OPERATOR%&7."
+  - "&7For the reason &f%REASON%&7."
+  - "&7&oThis player got muted for &f%DURATION%&7."
 
 Warn:
-  Usage: "&cUsage &8» &7&o/warn (-s) [Name] [Reason/@Layout]"
-  Done: "&c&o%NAME% &7was successfully warned!"
-  Exempt: "&7You are not able to warn &c&o%NAME%"
+  Usage: "&c&l(!) &r&c/warn (-s) [Name] [Reason/@Layout]"
+  Done: "&a&l(!) &r&a%NAME% &7was successfully warned!"
+  Exempt: "&c&l(!) &r&cYou are not able to warn &c&o%NAME%"
   Layout:
   - '%PREFIX% &cYou received a warning'
   - "&cReason &8» &7%REASON%"
   - '&7You have now &c&o%COUNT% &7warning(s) in total!'
   Notification:
-  - "&c&o%NAME% &7got warned by &e&o%OPERATOR%"
+  - "&7&l(!) &r&f%NAME% &7got warned by &e&o%OPERATOR%"
   - "&7For the reason &o%REASON%"
 
 Note:
-  Usage: "&cUsage &8» &7&o/note (-s) [Name] [Reason]"
-  Done: "&c&o%NAME% &7was successfully noted!"
-  Exempt: "&7You are not able to note &c&o%NAME%"
+  Usage: "&c&l(!) &r&c&o/note (-s) [Name] [Reason]"
+  Done: "&a&l(!) &r&a%NAME% &7was successfully noted!"
+  Exempt: "&c&l(!) &r&cYou are not able to note &c&o%NAME%"
   Notification:
-  - "&c&o%NAME% &7got noted by &e&o%OPERATOR%"
+  - "&7&l(!) &r&f%NAME% &7got noted by &e&o%OPERATOR%"
   - "&7For the reason &o%REASON%"
 
 Tempwarn:
-  Usage: "&cUsage &8» &7&o/tempwarn (-s) [Name] [Xmo/Xd/Xh/Xm/Xs/#TimeLayout] [Reason/@Layout]"
-  MaxDuration: "&cYou are not able to warn more than %MAX%sec"
+  Usage: "&c&l(!) &r&c&o/tempwarn (-s) [Name] [Xmo/Xd/Xh/Xm/Xs/#TimeLayout] [Reason/@Layout]"
+  MaxDuration: "&c&l(!) &r&cYou are not able to warn more than %MAX%sec"
   Layout:
   - '%PREFIX% &cYou received a temp-warning'
   - "&cReason &8» &7%REASON%"
   - "&cIt will pass in &8» &7%DURATION%"
   - '&7You have now &c&o%COUNT% &7warning(s) in total!'
   Notification:
-  - "&c&o%NAME% &7got temp-warned by &e&o%OPERATOR%"
+  - "&7&l(!) &r&f%NAME% &7got temp-warned by &e&o%OPERATOR%"
   - "&7For the reason &o%REASON%"
   - "&7This warning will pass in &o%DURATION%"
 
 Kick:
-  Usage: "&cUsage &8» &7&o/kick (-s) [Name] [Reason/@Layout]"
-  Done: "&c&o%NAME% &7was successfully kicked!"
-  NotOnline: "&c&o%NAME% &7is not online!"
-  Exempt: "&7You are not able to kick &c&o%NAME%"
+  Usage: "&c&l(!) &r&c&o/kick (-s) [Name] [Reason/@Layout]"
+  Done: "&a&l(!) &r&a%NAME% &7was successfully kicked!"
+  NotOnline: "&c&l(!) &r&c&o%NAME% &cis not online!"
+  Exempt: "&c&l(!) &r&cYou are not able to kick &c&o%NAME%"
   Layout:
   - '%PREFIX% &7You got kicked'
   - '&7'
   - "&cReason &8» &7%REASON%"
   - '&7'
   Notification:
-  - "&c&o%NAME% &7got kicked by &e&o%OPERATOR%"
+  - "&7&l(!) &r&f%NAME% &7got kicked by &e&o%OPERATOR%"
   - "&7For the reason &o%REASON%"
 
 
 UnBan:
-  Usage: "&cUsage &8» &7&o/unban [Name/IP]"
-  NotPunished: "&c&o%NAME% is not banned!"
-  Done: "&a&o%NAME% &7was successfully unbanned!"
-  Notification: "&e&o%OPERATOR% &7unbanned &c&o%NAME%"
+  Usage: "&c&l(!) &r&c&o/unban [Name/IP]"
+  NotPunished: "&c&l(!) &r&c&o%NAME% is not banned!"
+  Done: "&a&l(!) &r&a%NAME% &7was successfully unbanned!"
+  Notification: "&7&l(!) &r&f%OPERATOR% &7unbanned &f%NAME%"
 
 UnMute:
-  Usage: "&cUsage &8» &7&o/unmute [Name]"
-  NotPunished: "&c&o%NAME% is not muted!"
-  Done: "&a&o%NAME% &7was successfully unmuted!"
-  Notification: "&e&o%OPERATOR% &7unmuted &c&o%NAME%"
+  Usage: "&c&l(!) &r&c&o/unmute [Name]"
+  NotPunished: "&c&l(!) &r&c&o%NAME% is not muted!"
+  Done: "&a&l(!) &r&a%NAME% &7was successfully unmuted!"
+  Notification: "&7&l(!) &r&f%OPERATOR% &7unmuted &f%NAME%"
 
 UnWarn:
-  Usage: "&cUsage &8» &7&o/unwarn [ID] or /unwarn clear [Name]"
-  NotFound: "&cCould not find warning #%ID%"
-  Done: "&7Warn &a&o#%ID% &7was successfully deleted!"
-  Notification: "&e&o%OPERATOR% &7unwarned &c&o%NAME%"
+  Usage: "&c&l(!) &r&c&o/unwarn [ID] or /unwarn clear [Name]"
+  NotFound: "&c&l(!) &r&cCould not find warning #%ID%"
+  Done: "&a&l(!) &r&aWarn #%ID% &7was successfully deleted!"
+  Notification: "&7&l(!) &r&f%OPERATOR% &7unwarned &f%NAME%"
   Clear:
-    Empty: "&c&o%NAME% &7has no warnings!"
-    Done: "&7Cleared &a&o%COUNT% &7warnings"
+    Empty: "&c&l(!) &r&c&o%NAME% &chas no warnings!"
+    Done: "&a&l(!) &r&aCleared %COUNT% &7warnings"
 
 UnNote:
-  Usage: "&cUsage &8» &7&o/unnote [ID] or /unnote clear [Name]"
-  NotFound: "&cCould not find note #%ID%"
-  Done: "&7Note &a&o#%ID% &7was successfully deleted!"
-  Notification: "&e&o%OPERATOR% &7unnoted &c&o%NAME%"
+  Usage: "&c&l(!) &r&c&o/unnote [ID] or /unnote clear [Name]"
+  NotFound: "&c&l(!) &r&cCould not find note #%ID%"
+  Done: "&a&l(!) &r&aNote #%ID% &7was successfully deleted!"
+  Notification: "&7&l(!) &r&f%OPERATOR% &7unnoted &f%NAME%"
   Clear:
-    Empty: "&c&o%NAME% &7has no notes!"
-    Done: "&7Cleared &a&o%COUNT% &7notes"
+    Empty: "&c&l(!) &r&c&o%NAME% &chas no notes!"
+    Done: "&a&l(!) &r&aCleared %COUNT% &7notes"
 
 UnPunish:
-  Usage: "&cUsage &8» &7&o/unpunish [ID]"
-  NotFound: "&cCould not find punishment #%ID%"
-  Done: "&7Punishment &a&o#%ID% &7was successfully deleted!"
+  Usage: "&c&l(!) &r&c&o/unpunish [ID]"
+  NotFound: "&c&l(!) &r&cCould not find punishment #%ID%"
+  Done: "&a&l(!) &r&aPunishment #%ID% &7was successfully deleted!"
+
+Lookup:
+  Usage: "&c&l(!) &r&c&o/lookup <Ban-UUID|ID>"
+
+Punish:
+  Usage: "&c&l(!) &r&c&o/punish <Name>"
 
 
 Banlist:
-  Usage: "&cUsage &8» &7&o/banlist <Page>"
-  OutOfIndex: "&cThere is no page %PAGE%!"
-  NoEntries: "&c&oThere are no entries"
+  Usage: "&c&l(!) &r&c&o/banlist <Page>"
+  OutOfIndex: "&c&l(!) &r&cThere is no page %PAGE%!"
+  NoEntries: "&c&l(!) &r&c&oThere are no entries"
   Header:
   - "%PREFIX% &7Banlist:"
   - "&c&oPlayer/IP &8| &e&oDuration &8| &7&oBanned by"
@@ -215,9 +207,9 @@ Banlist:
   PageFooter: "&7Use &e&o/banlist %NEXT_PAGE% &7to see the next page"
 
 History:
-  Usage: "&cUsage &8» &7&o/history [Name/IP] <Page>"
-  OutOfIndex: "&cThere is no page %PAGE%!"
-  NoEntries: "&c&oCould not find the history of %NAME% :("
+  Usage: "&c&l(!) &r&c&o/history [Name/IP] <Page>"
+  OutOfIndex: "&c&l(!) &r&cThere is no page %PAGE%!"
+  NoEntries: "&c&l(!) &r&c&oCould not find the history of %NAME% :("
   Header:
   - "%PREFIX% &7History for %NAME%:"
   - "&c&oName &8| &e&oDuration &8| &7&oOperator"
@@ -232,9 +224,9 @@ History:
   PageFooter: "&7Use &e&o/history %NAME% %NEXT_PAGE% &7to see the next page"
 
 Warns:
-  Usage: "&cUsage &8» &7&o/warns [Name] <Page> &cor &7&o/warns <Page>"
-  OutOfIndex: "&cThere is no page %PAGE%!"
-  NoEntries: "&c&o%NAME% has no warnings yet"
+  Usage: "&c&l(!) &r&c&o/warns [Name] <Page> &cor &7&o/warns <Page>"
+  OutOfIndex: "&c&l(!) &r&cThere is no page %PAGE%!"
+  NoEntries: "&c&l(!) &r&c&o%NAME% has no warnings yet"
   Header:
   - "%PREFIX% &7Warnings for %NAME%:"
   - "&c&oName &8| &e&oDuration &8| &7&oWarned by"
@@ -249,8 +241,8 @@ Warns:
   PageFooter: "&7Use &e&o/warns %NAME% %NEXT_PAGE% &7to see the next page"
 
 WarnsOwn:
-  OutOfIndex: "&cThere is no page %PAGE%!"
-  NoEntries: "&c&oYou have no warnings yet"
+  OutOfIndex: "&c&l(!) &r&cThere is no page %PAGE%!"
+  NoEntries: "&c&l(!) &r&c&oYou have no warnings yet"
   Header:
     - "%PREFIX% &7Your warnings:"
     - "&e&oDuration &8| &7&oWarned by"
@@ -263,11 +255,11 @@ WarnsOwn:
     - "&7"
   Footer: "&7Page &e&o%CURRENT_PAGE% &7of &e&o%TOTAL_PAGES% &8| &7Active warnings: &e&o%COUNT%"
   PageFooter: "&7Use &e&o/warns %NEXT_PAGE% &7to see the next page"
-  
+
 Notes:
-  Usage: "&cUsage &8» &7&o/notes [Name] <Page> &cor &7&o/notes <Page>"
-  OutOfIndex: "&cThere is no page %PAGE%!"
-  NoEntries: "&c&o%NAME% has no notes yet"
+  Usage: "&c&l(!) &r&c&o/notes [Name] <Page> &cor &7&o/notes <Page>"
+  OutOfIndex: "&c&l(!) &r&cThere is no page %PAGE%!"
+  NoEntries: "&c&l(!) &r&c&o%NAME% has no notes yet"
   Header:
     - "&7"
     - "%PREFIX% &7Notes for %NAME%:"
@@ -280,8 +272,8 @@ Notes:
   PageFooter: "&7Use &e&o/notes %NAME% %NEXT_PAGE% &7to see the next page"
 
 NotesOwn:
-  OutOfIndex: "&cThere is no page %PAGE%!"
-  NoEntries: "&c&oYou have no notes yet"
+  OutOfIndex: "&c&l(!) &r&cThere is no page %PAGE%!"
+  NoEntries: "&c&l(!) &r&c&oYou have no notes yet"
   Header:
     - "&7"
     - "%PREFIX% &7Your notes:"
@@ -294,12 +286,12 @@ NotesOwn:
   PageFooter: "&7Use &e&o/notes %NEXT_PAGE% &7to see the next page"
 
 ChangeReason:
-  Usage: "&cUsage &8» &7&o/change-reason [ID or ban/mute USER] [New reason]"
-  Done: "&7Punishment &a&o#%ID% &7has successfully been updated!"
-  NotFound: "&cSorry we have not been able to find this punishment"
+  Usage: "&c&l(!) &r&c&o/change-reason [ID or ban/mute USER] [New reason]"
+  Done: "&a&l(!) &r&aPunishment #%ID% &7has successfully been updated!"
+  NotFound: "&c&l(!) &r&cSorry we have not been able to find this punishment"
 
 Check:
-  Usage: "&cUsage &8» &7&o/check [Name]"
+  Usage: "&c&l(!) &r&c&o/check [Name]"
   Header: "&7Checking &e&o%NAME% &8(%CACHED%&8)"
   UUID: "&cUUID &8» &7%UUID% &8(%CACHED%&8)"
   IP: "&cIP &8» &7%IP% &8(%CACHED%&8)"
@@ -310,6 +302,6 @@ Check:
   BanReason: "  &cReason &8» &7%REASON%"
   Warn: "&cWarns &8» &7%COUNT%"
   Note: "&cNotes &8» &7%COUNT%"
-  NotFound: "&cSorry we have not been able to find %NAME%"
+  NotFound: "&c&l(!) &r&cSorry we have not been able to find %NAME%"
   Cached: "&a&ocached"
   NotCached: "&c&onot cached"

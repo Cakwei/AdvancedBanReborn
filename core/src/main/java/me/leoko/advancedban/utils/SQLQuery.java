@@ -17,6 +17,7 @@ public enum SQLQuery {
             "`start` LONG DEFAULT NULL," +
             "`end` LONG DEFAULT NULL," +
             "`calculation` VARCHAR(50) NULL DEFAULT NULL," +
+            "`banUuid` VARCHAR(36) NULL DEFAULT NULL," +
             "PRIMARY KEY (`id`))",
 
             "CREATE TABLE IF NOT EXISTS Punishments (" +
@@ -28,7 +29,8 @@ public enum SQLQuery {
             "punishmentType VARCHAR(16)," +
             "start BIGINT," +
             "end BIGINT," +
-            "calculation VARCHAR(50))"
+            "calculation VARCHAR(50)," +
+            "banUuid VARCHAR(36))"
     ),
     CREATE_TABLE_PUNISHMENT_HISTORY(
             "CREATE TABLE IF NOT EXISTS `PunishmentHistory` (" +
@@ -41,6 +43,7 @@ public enum SQLQuery {
             "`start` LONG DEFAULT NULL," +
             "`end` LONG DEFAULT NULL," +
             "`calculation` VARCHAR(50) NULL DEFAULT NULL," +
+            "`banUuid` VARCHAR(36) NULL DEFAULT NULL," +
             "PRIMARY KEY (`id`))",
 
             "CREATE TABLE IF NOT EXISTS PunishmentHistory (" +
@@ -52,25 +55,26 @@ public enum SQLQuery {
             "punishmentType VARCHAR(16)," +
             "start BIGINT," +
             "end BIGINT," +
-            "calculation VARCHAR(50))"
+            "calculation VARCHAR(50)," +
+            "banUuid VARCHAR(36))"
     ),
     INSERT_PUNISHMENT(
             "INSERT INTO `Punishments` " +
-            "(`name`, `uuid`, `reason`, `operator`, `punishmentType`, `start`, `end`, `calculation`) " +
-            "VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+            "(`name`, `uuid`, `reason`, `operator`, `punishmentType`, `start`, `end`, `calculation`, `banUuid`) " +
+            "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
 
             "INSERT INTO Punishments " +
-            "(name, uuid, reason, operator, punishmentType, start, end, calculation) " +
-            "VALUES (?, ?, ?, ?, ?, ?, ?, ?)"
+            "(name, uuid, reason, operator, punishmentType, start, end, calculation, banUuid) " +
+            "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)"
     ),
     INSERT_PUNISHMENT_HISTORY(
             "INSERT INTO `PunishmentHistory` " +
-            "(`name`, `uuid`, `reason`, `operator`, `punishmentType`, `start`, `end`, `calculation`) " +
-            "VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+            "(`name`, `uuid`, `reason`, `operator`, `punishmentType`, `start`, `end`, `calculation`, `banUuid`) " +
+            "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
 
             "INSERT INTO PunishmentHistory " +
-            "(name, uuid, reason, operator, punishmentType, start, end, calculation) " +
-            "VALUES (?, ?, ?, ?, ?, ?, ?, ?)"
+            "(name, uuid, reason, operator, punishmentType, start, end, calculation, banUuid) " +
+            "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)"
     ),
     SELECT_EXACT_PUNISHMENT(
             "SELECT * FROM `Punishments` WHERE `uuid` = ? AND `start` = ? AND `punishmentType` = ?",
@@ -111,6 +115,14 @@ public enum SQLQuery {
     SELECT_PUNISHMENT_BY_ID(
             "SELECT * FROM `Punishments` WHERE `id` = ?",
             "SELECT * FROM Punishments WHERE id = ?"
+    ),
+    SELECT_PUNISHMENT_BY_BAN_UUID(
+            "SELECT * FROM `Punishments` WHERE `banUuid` = ?",
+            "SELECT * FROM Punishments WHERE banUuid = ?"
+    ),
+    SELECT_PUNISHMENT_HISTORY_BY_BAN_UUID(
+            "SELECT * FROM `PunishmentHistory` WHERE `banUuid` = ?",
+            "SELECT * FROM PunishmentHistory WHERE banUuid = ?"
     ),
     SELECT_ALL_PUNISHMENTS(
             "SELECT * FROM `Punishments`",

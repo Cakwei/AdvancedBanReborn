@@ -26,6 +26,10 @@ public class PunishmentProcessor implements Consumer<Command.CommandInput> {
     @Override
     public void accept(Command.CommandInput input) {
         boolean silent = processTag(input, "-s");
+        if (!input.hasNext()) {
+            MessageManager.sendMessage(input.getSender(), type.getConfSection("Usage"), true);
+            return;
+        }
         String name = input.getPrimary();
 
         // extract target

@@ -39,7 +39,12 @@ public class CommandManager {
             }
 
             if (!command.validateArguments(args)) {
-                MessageManager.sendMessage(sender, command.getUsagePath(), true);
+                String usagePath = command.getUsagePath();
+                if (usagePath != null && Universal.get().getMethods().contains(Universal.get().getMethods().getMessages(), usagePath)) {
+                    MessageManager.sendMessage(sender, usagePath, true);
+                } else {
+                    Universal.get().getMethods().sendMessage(sender, "&c&lCakweiBan &8&l» &cInvalid arguments! Usage: &7/" + cmd + " ...");
+                }
                 return;
             }
 

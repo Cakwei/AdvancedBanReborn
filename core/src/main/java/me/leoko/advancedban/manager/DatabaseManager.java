@@ -57,6 +57,33 @@ public class DatabaseManager {
 
         executeStatement(SQLQuery.CREATE_TABLE_PUNISHMENT);
         executeStatement(SQLQuery.CREATE_TABLE_PUNISHMENT_HISTORY);
+        ensureBanUuidColumn("Punishments");
+        ensureBanUuidColumn("PunishmentHistory");
+    }
+
+    private void ensureBanUuidColumn(String tableName) {
+        try (Connection connection = dataSource.getConnection()) {
+            boolean hasColumn = false;
+            try (ResultSet rs = connection.getMetaData().getColumns(null, null, null, null)) {
+                while (rs.next()) {
+                    if (tableName.equalsIgnoreCase(rs.getString("TABLE_NAME"))
+                            && "banUuid".equalsIgnoreCase(rs.getString("COLUMN_NAME"))) {
+                        hasColumn = true;
+                        break;
+                    }
+                }
+            }
+            if (!hasColumn) {
+                String alterSql = useMySQL
+                        ? "ALTER TABLE `" + tableName + "` ADD COLUMN `banUuid` VARCHAR(36) NULL DEFAULT NULL"
+                        : "ALTER TABLE " + tableName + " ADD COLUMN banUuid VARCHAR(36)";
+                try (PreparedStatement stmt = connection.prepareStatement(alterSql)) {
+                    stmt.execute();
+                }
+            }
+        } catch (SQLException ex) {
+            Universal.get().debugSqlException(ex);
+        }
     }
 
     /**
