@@ -7,6 +7,7 @@ import me.leoko.advancedban.MethodInterface;
 import me.leoko.advancedban.Universal;
 import me.leoko.advancedban.bukkit.event.PunishmentEvent;
 import me.leoko.advancedban.bukkit.event.RevokePunishmentEvent;
+import me.leoko.advancedban.bukkit.gui.PunishGUI;
 import me.leoko.advancedban.bukkit.listener.CommandReceiver;
 import me.leoko.advancedban.manager.DatabaseManager;
 import me.leoko.advancedban.manager.PunishmentManager;
@@ -14,11 +15,13 @@ import me.leoko.advancedban.manager.UUIDManager;
 import me.leoko.advancedban.utils.Permissionable;
 import me.leoko.advancedban.utils.Punishment;
 import me.leoko.advancedban.utils.tabcompletion.TabCompleter;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
-import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.bstats.bukkit.Metrics;
 import org.bstats.charts.SimplePie;
 import org.bukkit.Bukkit;
+import org.bukkit.ChatColor;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.PluginCommand;
@@ -34,8 +37,9 @@ import java.nio.charset.StandardCharsets;
 import java.util.Collections;
 import java.util.List;
 import java.util.UUID;
-import java.util.concurrent.TimeUnit;
 import java.util.function.BiFunction;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /**
  * Created by Leoko @ dev.skamps.eu on 23.07.2016.
@@ -114,7 +118,7 @@ public class BukkitMethods implements MethodInterface {
             request.connect();
 
             try (InputStreamReader reader = new InputStreamReader(request.getInputStream(), StandardCharsets.UTF_8)) {
-                return extractJsonString(JsonParser.parseReader(reader), key.split("\\|"));
+                return extractJsonString(new JsonParser().parse(reader), key.split("\\|"));
             }
         } catch (Exception exc) {
             return null;
@@ -157,12 +161,70 @@ public class BukkitMethods implements MethodInterface {
         return false;
     }
 
+    private static final MiniMessage MINI_MESSAGE = MiniMessage.miniMessage();
+    private static final Pattern LEGACY_CODE_PATTERN = Pattern.compile("[&§]([0-9a-fA-Fk-oK-OrR])");
+
+    /**
+     * Parses mixed legacy (&/§) and MiniMessage (<tag>) text into an Adventure Component.
+     */
+    public static Component parseComponent(String text) {
+        if (text == null || text.isEmpty()) {
+            return Component.empty();
+        }
+        int lt = text.indexOf('<');
+        int gt = lt >= 0 ? text.indexOf('>', lt) : -1;
+        if (lt >= 0 && gt > lt) {
+            String converted = convertLegacyToMiniMessage(text);
+            return MINI_MESSAGE.deserialize(converted);
+        }
+        return LegacyComponentSerializer.legacySection().deserialize(ChatColor.translateAlternateColorCodes('&', text));
+    }
+
+    private static String convertLegacyToMiniMessage(String text) {
+        Matcher matcher = LEGACY_CODE_PATTERN.matcher(text);
+        StringBuffer sb = new StringBuffer();
+        while (matcher.find()) {
+            String tag = legacyCharToMiniMessageTag(Character.toLowerCase(matcher.group(1).charAt(0)));
+            matcher.appendReplacement(sb, Matcher.quoteReplacement(tag));
+        }
+        matcher.appendTail(sb);
+        return sb.toString();
+    }
+
+    private static String legacyCharToMiniMessageTag(char c) {
+        switch (c) {
+            case '0': return "<black>";
+            case '1': return "<dark_blue>";
+            case '2': return "<dark_green>";
+            case '3': return "<dark_aqua>";
+            case '4': return "<dark_red>";
+            case '5': return "<dark_purple>";
+            case '6': return "<gold>";
+            case '7': return "<gray>";
+            case '8': return "<dark_gray>";
+            case '9': return "<blue>";
+            case 'a': return "<green>";
+            case 'b': return "<aqua>";
+            case 'c': return "<red>";
+            case 'd': return "<light_purple>";
+            case 'e': return "<yellow>";
+            case 'f': return "<white>";
+            case 'k': return "<obfuscated>";
+            case 'l': return "<bold>";
+            case 'm': return "<strikethrough>";
+            case 'n': return "<underlined>";
+            case 'o': return "<italic>";
+            case 'r': return "<reset>";
+            default: return "";
+        }
+    }
+
     @Override
     public String clearFormatting(String text) {
         if (text == null) {
             return null;
         }
-        return PlainTextComponentSerializer.plainText().serialize(LegacyComponentSerializer.legacySection().deserialize(text));
+        return ChatColor.stripColor(LegacyComponentSerializer.legacySection().serialize(parseComponent(text)));
     }
 
     @Override
@@ -194,7 +256,7 @@ public class BukkitMethods implements MethodInterface {
 
     @Override
     public void sendMessage(Object player, String msg) {
-        ((CommandSender) player).sendMessage(LegacyComponentSerializer.legacySection().deserialize(msg));
+        BukkitMain.get().getAudiences().sender((CommandSender) player).sendMessage(parseComponent(msg));
     }
 
     @Override
@@ -226,7 +288,7 @@ public class BukkitMethods implements MethodInterface {
     public void kickPlayer(String player, String reason) {
         Player target = getPlayer(player);
         if (target != null && target.isOnline()) {
-            target.kick(LegacyComponentSerializer.legacySection().deserialize(reason));
+            target.kickPlayer(LegacyComponentSerializer.legacySection().serialize(parseComponent(reason)));
         }
     }
 
@@ -237,22 +299,22 @@ public class BukkitMethods implements MethodInterface {
 
     @Override
     public void scheduleAsyncRep(Runnable rn, long l1, long l2) {
-        Bukkit.getAsyncScheduler().runAtFixedRate(getPlugin(), task -> rn.run(), Math.max(0L, l1 * 50L), Math.max(50L, l2 * 50L), TimeUnit.MILLISECONDS);
+        Bukkit.getScheduler().runTaskTimerAsynchronously(getPlugin(), rn, l1, l2);
     }
 
     @Override
     public void scheduleAsync(Runnable rn, long l1) {
-        Bukkit.getAsyncScheduler().runDelayed(getPlugin(), task -> rn.run(), Math.max(0L, l1 * 50L), TimeUnit.MILLISECONDS);
+        Bukkit.getScheduler().runTaskLaterAsynchronously(getPlugin(), rn, l1);
     }
 
     @Override
     public void runAsync(Runnable rn) {
-        Bukkit.getAsyncScheduler().runNow(getPlugin(), task -> rn.run());
+        Bukkit.getScheduler().runTaskAsynchronously(getPlugin(), rn);
     }
 
     @Override
     public void runSync(Runnable rn) {
-        Bukkit.getGlobalRegionScheduler().run(getPlugin(), task -> rn.run());
+        Bukkit.getScheduler().runTask(getPlugin(), rn);
     }
 
     @Override
@@ -314,7 +376,7 @@ public class BukkitMethods implements MethodInterface {
     @Override
     public String parseJSON(InputStreamReader json, String key) {
         try {
-            return extractJsonString(JsonParser.parseReader(json), key);
+            return extractJsonString(new JsonParser().parse(json), key);
         } catch (Exception e) {
             getPlugin().getLogger().warning("Failed to parse JSON: " + e.getMessage());
             return null;
@@ -324,7 +386,7 @@ public class BukkitMethods implements MethodInterface {
     @Override
     public String parseJSON(String json, String key) {
         try {
-            return extractJsonString(JsonParser.parseString(json), key);
+            return extractJsonString(new JsonParser().parse(json), key);
         } catch (Exception e) {
             return null;
         }
@@ -410,11 +472,20 @@ public class BukkitMethods implements MethodInterface {
 
     @Override
     public void log(String msg) {
-        Bukkit.getServer().getConsoleSender().sendMessage(LegacyComponentSerializer.legacySection().deserialize(msg.replace("&", "§")));
+        BukkitMain.get().getAudiences().console().sendMessage(parseComponent(msg));
     }
 
     @Override
     public boolean isUnitTesting() {
         return false;
+    }
+
+    @Override
+    public void openPunishGUI(Object sender, String target) {
+        if (!(sender instanceof Player)) {
+            sendMessage(sender, "&cOnly players can open the moderation GUI.");
+            return;
+        }
+        PunishGUI.open((Player) sender, target);
     }
 }

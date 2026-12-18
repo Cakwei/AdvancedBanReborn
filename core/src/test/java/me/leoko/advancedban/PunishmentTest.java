@@ -115,6 +115,25 @@ public class PunishmentTest {
         assertNotNull(reloaded, "Reloaded ban should exist");
         assertEquals(banUuid, reloaded.getBanUuid(), "Ban UUID should remain identical across reloads");
         assertTrue(reloaded.getLayoutBSN().contains(banUuid), "Ban layout should contain the Ban UUID");
+
+        Punishment lookedUp = PunishmentManager.get().getPunishmentByBanUuid(banUuid, true);
+        assertNotNull(lookedUp, "Lookup by Ban UUID should find the punishment");
+        assertEquals(ban.getId(), lookedUp.getId(), "Looked up punishment ID should match");
+
+        CommandManager.get().onCommand("UnitTest", "unpunish", new String[]{banUuid});
+        assertFalse(PunishmentManager.get().isBanned("banuuiduser"), "Unpunish by Ban UUID should revoke the ban");
+    }
+
+    @Test
+    public void shouldDetectAltPunishmentsByIp() {
+        Punishment ipBan = new Punishment("altplayer1", "10.20.30.40", "Alt test", "JUnit5", PunishmentType.IP_BAN, TimeManager.getTime(), -1, null, -1);
+        ipBan.create(true);
+
+        List<Punishment> alts = PunishmentManager.get().getAltPunishments("altplayer2", "10.20.30.40");
+        assertFalse(alts.isEmpty(), "Should detect active IP-linked punishment for another account");
+        assertEquals("altplayer1", alts.get(0).getName(), "Matched alt account name should match");
+
+        ipBan.delete();
     }
 
     @AfterAll

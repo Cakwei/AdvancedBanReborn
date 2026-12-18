@@ -87,19 +87,42 @@ public class ListProcessor implements Consumer<Command.CommandInput> {
                     "REASON", punishment.getReason(),
                     "TYPE", punishment.getType().getName(),
                     "ID", punishment.getId() + "",
+                    "BAN_UUID", punishment.getBanUuid(),
                     "DATE", format.format(new Date(punishment.getStart())));
 
             for (String line : entryLayout)
                 mi.sendMessage(input.getSender(), line);
+
+            if (!history) {
+                mi.sendMessage(input.getSender(),
+                        "<dark_gray>  [</dark_gray><click:copy_to_clipboard:'" + punishment.getBanUuid() + "'><hover:show_text:'<gray>Click to copy Ban UUID'><aqua>Copy Ban ID</aqua></hover></click><dark_gray>] "
+                                + "[</dark_gray><click:run_command:'/unpunish " + punishment.getId() + "'><hover:show_text:'<red>Click to revoke #" + punishment.getId() + "'><red>Revoke</red></hover></click><dark_gray>]</dark_gray>");
+            } else {
+                mi.sendMessage(input.getSender(),
+                        "<dark_gray>  [</dark_gray><click:copy_to_clipboard:'" + punishment.getBanUuid() + "'><hover:show_text:'<gray>Click to copy Ban UUID'><aqua>Copy Ban ID</aqua></hover></click><dark_gray>]</dark_gray>");
+            }
         }
 
+        int totalPages = punishments.size() / 5 + (punishments.size() % 5 != 0 ? 1 : 0);
         MessageManager.sendMessage(input.getSender(), config + ".Footer", false,
                 "CURRENT_PAGE", page + "",
-                "TOTAL_PAGES", (punishments.size() / 5 + (punishments.size() % 5 != 0 ? 1 : 0)) + "",
+                "TOTAL_PAGES", totalPages + "",
                 "COUNT", punishments.size() + "");
-        if (punishments.size() / 5.0 + 1 > page + 1) {
-            MessageManager.sendMessage(input.getSender(), config + ".PageFooter", false,
-                    "NEXT_PAGE", (page + 1) + "", "NAME", name);
+        if (totalPages > 1) {
+            String baseCmd = history ? "/history " + name + " " : "/banlist ";
+            StringBuilder nav = new StringBuilder();
+            if (page > 1) {
+                nav.append("<click:run_command:'").append(baseCmd).append(page - 1)
+                        .append("'><hover:show_text:'<gray>Previous page'><yellow>« Prev</yellow></hover></click>");
+            }
+            if (page > 1 && page < totalPages) {
+                nav.append(" <dark_gray>|</dark_gray> ");
+            }
+            if (page < totalPages) {
+                nav.append("<click:run_command:'").append(baseCmd).append(page + 1)
+                        .append("'><hover:show_text:'<gray>Next page'><yellow>Next »</yellow></hover></click>");
+            }
+            mi.sendMessage(input.getSender(), nav.toString());
         }
     }
 }

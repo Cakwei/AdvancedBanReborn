@@ -209,6 +209,65 @@ public class PunishmentManager {
     }
 
     /**
+     * Get a punishment by its deterministic Ban UUID.
+     *
+     * @param banUuid        the ban UUID string
+     * @param includeHistory whether to also search punishment history if not found in active punishments
+     * @return the matching punishment, or null if not found
+     */
+    public Punishment getPunishmentByBanUuid(String banUuid, boolean includeHistory) {
+        if (banUuid == null) {
+            return null;
+        }
+        String normalized = banUuid.trim();
+        Optional<Punishment> cached = getLoadedPunishments(false).stream()
+                .filter(p -> p.getBanUuid().equalsIgnoreCase(normalized))
+                .findFirst();
+        if (cached.isPresent()) {
+            return cached.get();
+        }
+
+        for (Punishment p : getPunishments(SQLQuery.SELECT_ALL_PUNISHMENTS)) {
+            if (p.getBanUuid().equalsIgnoreCase(normalized)) {
+                return p;
+            }
+        }
+
+        if (includeHistory) {
+            for (Punishment p : getPunishments(SQLQuery.SELECT_ALL_PUNISHMENTS_HISTORY)) {
+                if (p.getBanUuid().equalsIgnoreCase(normalized)) {
+                    return p;
+                }
+            }
+        }
+        return null;
+    }
+
+    /**
+     * Find active punishments associated with the given IP address (excluding the player themselves).
+     *
+     * @param playerName the joining player's name
+     * @param ip         the joining player's IP address
+     * @return list of matching active punishments
+     */
+    public List<Punishment> getAltPunishments(String playerName, String ip) {
+        List<Punishment> matches = new ArrayList<>();
+        if (ip == null || ip.isEmpty()) {
+            return matches;
+        }
+        for (Punishment p : getPunishments(SQLQuery.SELECT_ALL_PUNISHMENTS)) {
+            if (p.isExpired() || p.getName().equalsIgnoreCase(playerName)) {
+                continue;
+            }
+            String cachedIp = universal().getIps().get(p.getName().toLowerCase());
+            if (ip.equals(p.getUuid()) || ip.equals(cachedIp)) {
+                matches.add(p);
+            }
+        }
+        return matches;
+    }
+
+    /**
      * Get an active warning by id.
      *
      * @param id the id

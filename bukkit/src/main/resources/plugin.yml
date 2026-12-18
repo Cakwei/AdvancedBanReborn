@@ -3,7 +3,7 @@ version: ${project.version}
 main: ${project.groupId}.bukkit.BukkitMain
 author: Cakwei
 softdepend: [Vault]
-api-version: '26.1'
+api-version: '1.13'
 
 commands:
   CakweiBan:
@@ -55,3 +55,7 @@ commands:
     description: Unmute a user
   change-reason:
     description: Change the reason of an existing punishment
+  lookup:
+    description: Look up a punishment by its Ban UUID or ID
+  punish:
+    description: Open the moderation GUI for a player

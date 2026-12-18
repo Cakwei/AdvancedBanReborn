@@ -416,4 +416,7 @@ public interface MethodInterface {
      * @return the boolean
      */
     boolean isUnitTesting();
+
+    default void openPunishGUI(Object sender, String target) {
+    }
 }

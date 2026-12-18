@@ -208,11 +208,46 @@ public enum Command {
             "unnote"),
 
     UN_PUNISH("ab.all.undo",
-            "[0-9]+",
-            new BasicTabCompleter("<ID>"),
+            "([0-9]+|[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})",
+            new BasicTabCompleter("<ID/Ban-UUID>"),
             new RevokeByIdProcessor("UnPunish", PunishmentManager.get()::getPunishment),
             "UnPunish.Usage",
             "unpunish"),
+
+    LOOKUP("ab.lookup",
+            "([0-9]+|[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})",
+            new BasicTabCompleter("<Ban-UUID|ID>"),
+            input -> {
+                MethodInterface mi = Universal.get().getMethods();
+                String arg = input.getPrimary();
+                Punishment p = arg.matches("[0-9]+")
+                        ? PunishmentManager.get().getPunishment(Integer.parseInt(arg))
+                        : PunishmentManager.get().getPunishmentByBanUuid(arg, true);
+                if (p == null) {
+                    mi.sendMessage(input.getSender(), MessageManager.getMessage("General.Prefix") + " &cNo punishment found for &e" + arg);
+                    return;
+                }
+                mi.sendMessage(input.getSender(), "&8&l&m-=====&r &c&lPunishment Lookup &8&l&m=====-&r");
+                mi.sendMessage(input.getSender(), "  &cID &8• &7#" + p.getId() + " &8(&7" + p.getType().getName() + "&8)");
+                mi.sendMessage(input.getSender(), "  &cTarget &8• &7" + p.getName());
+                mi.sendMessage(input.getSender(), "  &cOperator &8• &7" + p.getOperator());
+                mi.sendMessage(input.getSender(), "  &cReason &8• &7" + p.getReason());
+                mi.sendMessage(input.getSender(), "  &cDuration &8• &7" + p.getDuration(false));
+                mi.sendMessage(input.getSender(), "  &cDate &8• &7" + p.getDate(p.getStart()));
+                mi.sendMessage(input.getSender(), "  &cBan UUID &8• <click:copy_to_clipboard:'" + p.getBanUuid() + "'><hover:show_text:'<gray>Click to copy'><aqua>" + p.getBanUuid() + "</aqua></hover></click>");
+                if (PunishmentManager.get().getPunishment(p.getId()) != null) {
+                    mi.sendMessage(input.getSender(), "  <click:run_command:'/unpunish " + p.getId() + "'><hover:show_text:'<red>Click to revoke'><red>[Revoke Punishment]</red></hover></click>");
+                }
+            },
+            null,
+            "lookup"),
+
+    PUNISH("ab.punish.gui",
+            "\\S+",
+            new CleanTabCompleter((user, args) -> args.length == 1 ? list(CleanTabCompleter.PLAYER_PLACEHOLDER, "[Name]") : list()),
+            input -> Universal.get().getMethods().openPunishGUI(input.getSender(), input.getPrimary()),
+            null,
+            "punish"),
 
     CHANGE_REASON("ab.changeReason",
             "([0-9]+|(?i)(ban|mute) \\S+) .+",
